@@ -18,10 +18,13 @@ public interface GameMapper {
     GameResponseDTO toResponseDTO(Game game);
 
     default Double calculateAverage(Game game) {
-        return game.getReviews().isEmpty() ? null :
-                game.getReviews().stream()
-                        .mapToInt(Review::getRating)
-                        .average()
-                        .orElse(0.0);
+        if (game.getReviews().isEmpty()){
+            return 0.0;
+        } else {
+            return game.getReviews().stream()
+                    .mapToInt(Review::getRating)
+                    .average()
+                    .orElse(0.0);
+        }
     }
 }

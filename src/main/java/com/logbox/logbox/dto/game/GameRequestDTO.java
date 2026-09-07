@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Positive;
 public record GameRequestDTO(
         @NotBlank String title,
         @NotNull @Positive Integer releaseYear,
-        @NotBlank String developer,
-        String coverArtUrl,
+        @NotBlank String publisher,
+        @NotBlank String coverArtUrl,
         String bannerUrl
 ) {}

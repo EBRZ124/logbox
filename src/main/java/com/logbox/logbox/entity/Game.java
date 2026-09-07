@@ -22,8 +22,8 @@ public class Game {
     @Column(name = "release_year")
     private Integer releaseYear;
 
-    @Column(name = "developer")
-    private String developer;
+    @Column(name = "publisher")
+    private String publisher;
 
     @Column(name = "cover_art_url")
     private String coverArtUrl;

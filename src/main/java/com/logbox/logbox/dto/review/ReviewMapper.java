@@ -14,8 +14,8 @@ public interface ReviewMapper {
     ReviewResponseDTO toResponseDTO(Review review);
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "user", ignore = true) // set in service from auth principal
-    @Mapping(target = "game", ignore = true) // set in service after fetching by gameId
+    @Mapping(target = "user", ignore = true)
+    @Mapping(target = "game", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     Review toEntity(ReviewRequestDTO dto);
 }
