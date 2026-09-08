@@ -4,6 +4,7 @@ import com.logbox.logbox.dto.review.ReviewResponseDTO;
 
 import java.util.List;
 
+// GameResponseDTO — add description, screenshotUrls, starPercentage
 public record GameResponseDTO(
         Long id,
         String title,
@@ -11,7 +12,10 @@ public record GameResponseDTO(
         String publisher,
         String coverArtUrl,
         String bannerUrl,
-        Float averageRating,
+        String description,
+        Double averageRating,
+        Double starPercentage,
         Integer reviewCount,
+        List<String> screenshotUrls,
         List<ReviewResponseDTO> reviews
 ) {}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LogBox</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main>
+    <h2 th:if="${isLoggedIn}"
+        th:text="'Welcome back, ' + ${#authentication.name} + '. Here is what we think you''d enjoy'">
+    </h2>
+    <h2 th:unless="${isLoggedIn}">Welcome to LogBox</h2>
+    <p>Log, review and browse a community filled with passionate gamers</p>
+    <hr class="hr-home">
+
+    <section>
+        <h3>Recommended</h3>
+        <div class="game-row">
+            <div class="game-card" th:each="game : ${recommendedGames}">
+                <a th:href="@{/games/{id}(id=${game.id()})}">
+                    <img th:src="${game.coverArtUrl()}" th:alt="${game.title()}">
+                    <p th:text="${game.title()}"></p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <hr class="hr-home">
+
+    <section>
+        <h3>Popular among users</h3>
+        <div class="game-row">
+            <div class="game-card" th:each="game : ${popularGames}">
+                <a th:href="@{/games/{id}(id=${game.id()})}">
+                    <img th:src="${game.coverArtUrl()}" th:alt="${game.title()}">
+                    <p th:text="${game.title()}"></p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section th:if="${isLoggedIn}">
+        <h3>Your recent reviews</h3>
+        <div class="review-card" th:each="review : ${recentReviews}">
+            <div class="review-header">
+                <h4>
+                    <span th:text="${review.gameTitle()}"></span>
+                    <span th:text="'(' + ${review.dateFinished().getYear()} + ')'"></span>
+                </h4>
+                <span class="stars" th:text="${'★'.repeat(review.rating() / 2)}"></span>
+            </div>
+            <p th:text="${review.reviewText()}"></p>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

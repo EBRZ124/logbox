@@ -7,6 +7,8 @@ import com.logbox.logbox.entity.Game;
 import com.logbox.logbox.exception.ResourceNotFoundException;
 import com.logbox.logbox.repository.GameRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,14 +38,14 @@ public class GameServiceImpl implements GameService{
 
     @Override
     public GameResponseDTO findByGameTitle(String gameTitle) {
-        Game game = gameRepository.findByGameTitle(gameTitle)
+        Game game = gameRepository.findByTitle(gameTitle)
                 .orElseThrow(()->new ResourceNotFoundException("No such game found"));
         return gameMapper.toResponseDTO(game);
     }
 
     @Override
     public List<GameResponseDTO> findGamesByPublisher(String publisher) {
-        return gameRepository.findGameByPublisher(publisher)
+        return gameRepository.findGamesByPublisher(publisher)
                 .stream()
                 .map(gameMapper::toResponseDTO)
                 .toList();
@@ -51,7 +53,7 @@ public class GameServiceImpl implements GameService{
 
     @Override
     public List<GameResponseDTO> findGamesByReleaseYear(int year) {
-        return gameRepository.findGameByReleaseYear(year)
+        return gameRepository.findGamesByReleaseYear(year)
                 .stream()
                 .map(gameMapper::toResponseDTO)
                 .toList();
@@ -91,5 +93,21 @@ public class GameServiceImpl implements GameService{
         Game game = gameRepository.findById(id)
                 .orElseThrow(()->new ResourceNotFoundException("Game not found with id: "+id));
         gameRepository.delete(game);
+    }
+
+    @Override
+    public List<GameResponseDTO> getPopularGames(int limit) {
+        return gameRepository.findPopularGames(PageRequest.of(0, limit))
+                .stream()
+                .map(gameMapper::toResponseDTO)
+                .toList();
+    }
+
+    @Override
+    public List<GameResponseDTO> getRecommendedGames(int limit) {
+        return gameRepository.findAll(PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "id")))
+                .stream()
+                .map(gameMapper::toResponseDTO)
+                .toList();
     }
 }

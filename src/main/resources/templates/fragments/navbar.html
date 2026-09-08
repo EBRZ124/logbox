@@ -1,0 +1,13 @@
+<nav xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:fragment="navbar" class="navbar">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <a th:href="@{/}" class="logo-link">
+        <img th:src="@{/images/pageImages/logbox-icon.png}" alt="logbox-logo" class="nav-logo">
+    </a>
+
+    <div class="nav-links">
+        <a sec:authorise="isAnonymous()" th:href="@{/}">Home</a>
+        <a sec:authorise="isAnonymous()" th:href="@{/browse}">Browse</a>
+        <a sec:authorise="isAnonymous()" th:href="@{/}">Sign in</a>
+        <a sec:authorise="isAnonymous()" th:href="@{/}">Log in</a>
+    </div>
+</nav>

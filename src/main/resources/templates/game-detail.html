@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${game.title()} + ' — LogBox'">LogBox</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="game-hero">
+    <div class="game-hero-banner" th:style="'--banner-url: url(' + ${game.bannerUrl()} + ')'"></div>
+
+    <div class="game-hero-inner">
+        <img class="game-poster" th:src="${game.coverArtUrl()}" th:alt="${game.title()}">
+
+        <div class="game-info">
+            <h1>
+                <span th:text="${game.title()}"></span>
+                <span class="game-year" th:text="'(' + ${game.releaseYear()} + ')'"></span>
+            </h1>
+            <p class="game-publisher">Developed by <strong th:text="${game.publisher()}"></strong></p>
+            <p class="game-description" th:text="${game.description()}"></p>
+
+            <div class="star-rating" th:style="'--rating-percent: ' + ${game.starPercentage()} + '%'">★★★★★</div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section th:if="${!game.screenshotUrls().isEmpty()}">
+        <h3>Game Screenshots</h3>
+        <div class="screenshot-grid">
+            <img th:each="url : ${game.screenshotUrls()}" th:src="${url}" alt="Screenshot">
+        </div>
+    </section>
+
+    <section th:if="${isLoggedIn}">
+        <h3>Your Review</h3>
+
+        <div class="review-card" th:if="${userReview != null}">
+            <div>
+                <div class="star-rating" th:style="'--rating-percent: ' + ${userReview.rating() * 10} + '%'">★★★★★</div>
+                <p th:text="${userReview.reviewText()}"></p>
+            </div>
+            <img th:src="${game.coverArtUrl()}" th:alt="${game.title()}">
+        </div>
+
+        <p th:if="${userReview == null}" class="no-review">
+            You haven't reviewed this game yet.
+        </p>
+    </section>
+
+    <section>
+        <h3>Other Reviews</h3>
+
+        <div class="review-card" th:each="review : ${otherReviews}">
+            <div>
+                <div class="review-header">
+                    <strong th:text="${review.username()}"></strong>
+                    <span class="star-rating" th:style="'--rating-percent: ' + ${review.rating() * 10} + '%'">★★★★★</span>
+                </div>
+                <p th:if="${review.reviewText() != null and !review.reviewText().isBlank()}"
+                   th:text="${review.reviewText()}"></p>
+                <p th:unless="${review.reviewText() != null and !review.reviewText().isBlank()}"
+                   class="no-review-text">No written review.</p>
+            </div>
+        </div>
+
+        <p th:if="${otherReviews.isEmpty()}" class="no-review">No reviews yet — be the first!</p>
+    </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   LogBox — navbar
+   Depends on the CSS custom properties defined in home.css's :root block
+   (--color-navbar, --color-text, --color-accent). Any page using the navbar
+   fragment must link both stylesheets — home.css for the variables, this
+   file for the navbar rules. Load order between the two doesn't matter;
+   :root custom properties resolve at render time, not parse time.
+   ========================================================================== */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  background: var(--color-navbar);
+  padding: 0.9rem 1.5rem;
+}
+
+.nav-brand {
+  position: absolute;
+  left: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-links a,
+.nav-links button {
+  font: inherit;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links button:hover {
+  opacity: 1;
+}
+
+.nav-links a:focus-visible,
+.nav-links button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .nav-brand {
+    position: static;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}

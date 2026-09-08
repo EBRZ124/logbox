@@ -16,4 +16,6 @@ public interface GameService {
     GameResponseDTO createGame(GameRequestDTO request);
     GameResponseDTO updateGame(Long id, GameRequestDTO request);
     void deleteGame(Long id);
+    List<GameResponseDTO> getPopularGames(int limit);
+    List<GameResponseDTO> getRecommendedGames(int limit);
 }
