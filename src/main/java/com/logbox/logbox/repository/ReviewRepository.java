@@ -9,6 +9,6 @@ import java.util.Optional;
 
 public interface ReviewRepository extends JpaRepository<Review, Long> {
     List<Review> findByUser_UsernameOrderByCreatedAtDesc(String username, Pageable pageable);
-    Optional<Review> findByUser_UsernameAndGame_Id(String username, Long gameId);
     List<Review> findByGame_IdOrderByCreatedAtDesc(Long gameId, Pageable pageable);
+    List<Review> findByUser_UsernameAndGame_IdOrderByCreatedAtDesc(String username, Long gameId);
 }

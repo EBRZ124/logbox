@@ -37,30 +37,40 @@
     </section>
 
     <section th:if="${isLoggedIn}">
-        <h3>Your Review</h3>
+        <div class="section-header">
+            <h3>Your Reviews</h3>
+            <a class="btn new-review" th:href="@{/reviews/new(gameId=${game.id()})}">New Review</a>
+        </div>
 
-        <div class="review-card" th:if="${userReview != null}">
+        <div class="review-card" th:each="userReview : ${userReviews}">
             <div>
                 <div class="star-rating" th:style="'--rating-percent: ' + ${userReview.rating() * 10} + '%'">★★★★★</div>
-                <p th:text="${userReview.reviewText()}"></p>
+                <p class="review-date"
+                   th:text="|Finished ${#temporals.format(userReview.dateFinished(), 'd MMM yyyy')}|"></p>
+                <p th:if="${userReview.reviewText() != null and !userReview.reviewText().isBlank()}"
+                   th:text="${userReview.reviewText()}"></p>
+                <p th:unless="${userReview.reviewText() != null and !userReview.reviewText().isBlank()}"
+                   class="no-review-text">No written review.</p>
             </div>
             <img th:src="${game.coverArtUrl()}" th:alt="${game.title()}">
         </div>
 
-        <p th:if="${userReview == null}" class="no-review">
+        <p th:if="${userReviews.isEmpty()}" class="no-review">
             You haven't reviewed this game yet.
         </p>
     </section>
 
     <section>
-        <h3>Other Reviews</h3>
+        <h3>Recent Reviews</h3>
 
-        <div class="review-card" th:each="review : ${otherReviews}">
+        <div class="review-card" th:each="review : ${recentReviews}">
             <div>
                 <div class="review-header">
                     <strong th:text="${review.username()}"></strong>
                     <span class="star-rating" th:style="'--rating-percent: ' + ${review.rating() * 10} + '%'">★★★★★</span>
                 </div>
+                <p class="review-date"
+                   th:text="|Finished ${#temporals.format(review.dateFinished(), 'd MMM yyyy')}|"></p>
                 <p th:if="${review.reviewText() != null and !review.reviewText().isBlank()}"
                    th:text="${review.reviewText()}"></p>
                 <p th:unless="${review.reviewText() != null and !review.reviewText().isBlank()}"
@@ -68,7 +78,7 @@
             </div>
         </div>
 
-        <p th:if="${otherReviews.isEmpty()}" class="no-review">No reviews yet — be the first!</p>
+        <p th:if="${recentReviews.isEmpty()}" class="no-review">No reviews yet — be the first!</p>
     </section>
 </main>
 

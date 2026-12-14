@@ -16,10 +16,16 @@
   padding: 0.9rem 1.5rem;
 }
 
+.nav-logo {
+    max-height: 30px;
+}
+
 .nav-brand {
   position: absolute;
   left: 1.5rem;
-  font-weight: 600;
+  font-weight: 600;.nav-links form {
+                     margin: 0;
+                   }
   letter-spacing: 0.02em;
 }
 

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browse — LogBox</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/browse.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="browse">
+
+    <form class="search-bar" th:action="@{/browse}" method="get" role="search">
+        <input type="search" name="q" th:value="${q}" placeholder="Search by title or developer"
+               aria-label="Search games" autocomplete="off">
+        <button type="submit">Search</button>
+        <a class="search-clear" th:if="${!q.isEmpty()}" th:href="@{/browse}">Clear</a>
+    </form>
+
+    <!-- ===== Search mode: one row of matches ===== -->
+    <section th:if="${results != null}">
+        <h3 th:text="|${results.size() == 1 ? '1 game' : results.size() + ' games'} matching “${q}”|"></h3>
+
+        <div class="result-row" th:unless="${results.isEmpty()}">
+            <div class="game-card" th:each="game : ${results}">
+                <a th:href="@{/games/{id}(id=${game.id()})}">
+                    <img th:src="${game.coverArtUrl()}" th:alt="${game.title()}">
+                    <p th:text="${game.title()}"></p>
+                </a>
+            </div>
+        </div>
+
+        <p class="no-results" th:if="${results.isEmpty()}">
+            Nothing matched. Try a shorter title or a developer name.
+        </p>
+    </section>
+
+    <!-- ===== Default mode: spotlight + the wall, grouped by decade ===== -->
+    <th:block th:if="${results == null}">
+
+        <a class="spotlight" th:if="${spotlight != null}"
+           th:href="@{/games/{id}(id=${spotlight.id()})}"
+           th:style="'--banner-url: url(' + ${spotlight.bannerUrl()} + ')'">
+            <span class="spotlight-text">
+                <span class="spotlight-label">Something to try</span>
+                <strong class="spotlight-title" th:text="${spotlight.title()}"></strong>
+                <span class="spotlight-meta" th:text="|${spotlight.publisher()}, ${spotlight.releaseYear()}|"></span>
+            </span>
+        </a>
+
+        <nav class="decade-jump" aria-label="Jump to a decade" th:if="${!decades.isEmpty()}">
+            <a th:each="entry : ${decades}"
+               th:href="'#decade-' + ${entry.key}"
+               th:text="${entry.key == 0 ? 'Undated' : entry.key + 's'}"></a>
+        </nav>
+
+        <section class="decade" th:each="entry : ${decades}" th:id="'decade-' + ${entry.key}">
+            <h2 class="decade-label" th:text="${entry.key == 0 ? 'Undated' : entry.key + 's'}"></h2>
+
+            <div class="wall">
+                <a class="tile" th:each="game : ${entry.value}"
+                   th:href="@{/games/{id}(id=${game.id()})}">
+                    <img th:src="${game.coverArtUrl()}" alt="" loading="lazy"
+                         onerror="this.parentElement.classList.add('no-cover'); this.remove();">
+                    <span class="tile-label">
+                        <strong th:text="${game.title()}"></strong>
+                        <span th:text="${game.releaseYear()}"></span>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <p class="no-results" th:if="${decades.isEmpty()}">There are no games in the catalog yet.</p>
+    </th:block>
+
+</main>
+
+</body>
+</html>

@@ -3,6 +3,7 @@ package com.logbox.logbox.controller;
 import com.logbox.logbox.service.game.GameService;
 import com.logbox.logbox.service.review.ReviewService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -18,24 +19,18 @@ public class GamePageController {
     private final GameService gameService;
     private final ReviewService reviewService;
 
+
     @GetMapping("/{id}")
-    public String gameDetail(@PathVariable Long id, Model model) {
+    public String gameDetail(@PathVariable Long id, Model model, Authentication auth) {
         model.addAttribute("game", gameService.getGameById(id));
 
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        boolean isLoggedIn = auth != null && auth.isAuthenticated()
-                && !"anonymousUser".equals(auth.getPrincipal());
-        model.addAttribute("isLoggedIn", isLoggedIn);
-
-        String currentUsername = isLoggedIn ? auth.getName() : null;
-
-        if (isLoggedIn) {
-            reviewService.getUserReviewForGame(currentUsername, id)
-                    .ifPresent(review -> model.addAttribute("userReview", review));
+        boolean loggedIn = auth != null && auth.isAuthenticated()
+                && !(auth instanceof AnonymousAuthenticationToken);
+        if (loggedIn) {
+            model.addAttribute("userReviews", reviewService.getUserReviewsForGame(auth.getName(), id));
         }
 
-        model.addAttribute("otherReviews", reviewService.getRecentReviewsForGame(id, currentUsername, 5));
-
+        model.addAttribute("recentReviews", reviewService.getRecentReviewsForGame(id, null, 5));
         return "game-detail";
     }
 }

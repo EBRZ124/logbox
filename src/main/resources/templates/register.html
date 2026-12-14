@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register — LogBox</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="auth-page">
+    <form class="auth-card" th:action="@{/register}" method="post" novalidate>
+        <h1>Create account</h1>
+
+        <p class="auth-message auth-message--error" th:if="${formError}" th:text="${formError}" role="alert"></p>
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username"
+               th:value="${username}" minlength="3" maxlength="30" required autofocus>
+        <p class="field-error" th:if="${errors != null and errors.containsKey('username')}"
+           th:text="${errors['username']}"></p>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email"
+               th:value="${email}" required>
+        <p class="field-error" th:if="${errors != null and errors.containsKey('email')}"
+           th:text="${errors['email']}"></p>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password"
+               minlength="8" required>
+        <p class="field-hint">At least 8 characters.</p>
+        <p class="field-error" th:if="${errors != null and errors.containsKey('password')}"
+           th:text="${errors['password']}"></p>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password"
+               minlength="8" required>
+        <p class="field-error" th:if="${errors != null and errors.containsKey('confirmPassword')}"
+           th:text="${errors['confirmPassword']}"></p>
+
+        <button type="submit" class="auth-button">Register</button>
+
+        <p class="auth-footer">
+            Already have an account? <a th:href="@{/login}">Log in</a>
+        </p>
+    </form>
+</main>
+
+</body>
+</html>

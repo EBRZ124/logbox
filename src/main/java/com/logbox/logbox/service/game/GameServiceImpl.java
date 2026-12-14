@@ -3,6 +3,7 @@ package com.logbox.logbox.service.game;
 import com.logbox.logbox.dto.game.GameMapper;
 import com.logbox.logbox.dto.game.GameRequestDTO;
 import com.logbox.logbox.dto.game.GameResponseDTO;
+import com.logbox.logbox.dto.game.GameSummaryDTO;
 import com.logbox.logbox.entity.Game;
 import com.logbox.logbox.exception.ResourceNotFoundException;
 import com.logbox.logbox.repository.GameRepository;
@@ -108,6 +109,23 @@ public class GameServiceImpl implements GameService{
         return gameRepository.findAll(PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "id")))
                 .stream()
                 .map(gameMapper::toResponseDTO)
+                .toList();
+    }
+
+    @Override
+    public List<GameSummaryDTO> getAllGameSummaries() {
+        return gameRepository.findAll(Sort.by("title"))
+                .stream()
+                .map(gameMapper::toSummaryDTO)
+                .toList();
+    }
+
+    @Override
+    public List<GameSummaryDTO> searchGames(String query) {
+        return gameRepository
+                .findByTitleContainingIgnoreCaseOrPublisherContainingIgnoreCase(query, query, Sort.by("title"))
+                .stream()
+                .map(gameMapper::toSummaryDTO)
                 .toList();
     }
 }

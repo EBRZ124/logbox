@@ -11,7 +11,7 @@
 
 <main>
     <h2 th:if="${isLoggedIn}"
-        th:text="'Welcome back, ' + ${#authentication.name} + '. Here is what we think you''d enjoy'">
+        th:text="|Welcome back, ${currentUsername}. Here is what we think you'd enjoy!|">
     </h2>
     <h2 th:unless="${isLoggedIn}">Welcome to LogBox</h2>
     <p>Log, review and browse a community filled with passionate gamers</p>
@@ -43,19 +43,6 @@
         </div>
     </section>
 
-    <section th:if="${isLoggedIn}">
-        <h3>Your recent reviews</h3>
-        <div class="review-card" th:each="review : ${recentReviews}">
-            <div class="review-header">
-                <h4>
-                    <span th:text="${review.gameTitle()}"></span>
-                    <span th:text="'(' + ${review.dateFinished().getYear()} + ')'"></span>
-                </h4>
-                <span class="stars" th:text="${'★'.repeat(review.rating() / 2)}"></span>
-            </div>
-            <p th:text="${review.reviewText()}"></p>
-        </div>
-    </section>
 </main>
 
 </body>

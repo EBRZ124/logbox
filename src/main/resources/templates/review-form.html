@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Review ' + ${game.title()} + ' — LogBox'">Review — LogBox</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/review-form.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main>
+    <form class="review-form" th:action="@{/reviews}" method="post">
+        <input type="hidden" name="gameId" th:value="${game.id()}">
+
+        <img class="review-form-cover" th:src="${game.coverArtUrl()}" th:alt="${game.title()}">
+
+        <div class="review-form-fields">
+            <h1>
+                <span th:text="${game.title()}"></span>
+                <span class="game-year" th:text="'(' + ${game.releaseYear()} + ')'"></span>
+            </h1>
+
+            <label class="field-label" for="dateFinished">Date finished</label>
+            <input type="date" id="dateFinished" name="dateFinished"
+                   th:value="${form?.dateFinished() != null ? form.dateFinished() : today}"
+                   th:max="${today}" required>
+            <p class="field-error" th:if="${errors.containsKey('dateFinished')}"
+               th:text="${errors['dateFinished']}"></p>
+
+            <span class="field-label" id="rating-label">Rating</span>
+            <div class="rating-input" role="radiogroup" aria-labelledby="rating-label">
+                <!-- Ten radios, 1..10 = half a star each (0.5 to 5 stars). -->
+                <th:block th:each="v : ${#numbers.sequence(1, 10)}">
+                    <input type="radio" name="rating" th:id="'rating-' + ${v}" th:value="${v}"
+                           th:checked="${form?.rating() == v}" required>
+                    <label th:for="'rating-' + ${v}"
+                           th:classappend="${v % 2 == 1} ? 'half-left' : 'half-right'"
+                           th:title="${v / 2.0} + ' stars'"></label>
+                </th:block>
+            </div>
+            <p class="field-error" th:if="${errors.containsKey('rating')}"
+               th:text="${errors['rating']}"></p>
+
+            <label class="field-label" for="reviewText">Review <span class="optional">(optional)</span></label>
+            <textarea id="reviewText" name="reviewText" rows="8" maxlength="2000"
+                      placeholder="What did you think?"
+                      th:text="${form?.reviewText()}"></textarea>
+            <p class="field-error" th:if="${errors.containsKey('reviewText')}"
+               th:text="${errors['reviewText']}"></p>
+
+            <div class="review-form-actions">
+                <a class="btn btn--ghost" th:href="@{/games/{id}(id=${game.id()})}">Cancel</a>
+                <button type="submit" class="btn">Save review</button>
+            </div>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+/* ==========================================================================
+   LogBox — new review form
+   Uses the custom properties from home.css's :root block and the shared
+   .btn classes (see the snippet to append to home.css).
+   ========================================================================== */
+
+.review-form {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+}
+
+.review-form-cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.review-form h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.field-label {
+  display: block;
+  margin: 1.1rem 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.field-label .optional {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.review-form input[type="date"],
+.review-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  color-scheme: dark; /* light calendar icon on the dark input */
+}
+
+.review-form input[type="date"] {
+  width: auto;
+}
+
+.review-form textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+
+.review-form input[type="date"]:focus-visible,
+.review-form textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.field-error {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: #ffb4b4;
+}
+
+.review-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* ---- Half-star rating input -------------------------------------------------
+   Ten radio buttons (values 1..10 = 0.5..5 stars) in natural order, so tab and
+   arrow-key navigation behave normally. Each label is half a star wide and
+   shows the left or right half of one star-shaped mask. :has() is what lets a
+   label light up when a LATER sibling is checked or hovered. */
+
+.rating-input {
+  --star-size: 2.4rem;
+  --star-off: rgba(244, 242, 251, 0.25);
+  --star-on: var(--color-accent);
+  --star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z'/%3E%3C/svg%3E");
+
+  position: relative;
+  display: inline-flex;
+}
+
+/* Radios stay in the DOM (keyboard + form submit) but are visually hidden. */
+.rating-input input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rating-input label {
+  width: calc(var(--star-size) / 2);
+  height: var(--star-size);
+  cursor: pointer;
+  -webkit-mask-image: var(--star-mask);
+  mask-image: var(--star-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: var(--star-size) var(--star-size);
+  mask-size: var(--star-size) var(--star-size);
+}
+
+.rating-input .half-left {
+  -webkit-mask-position: left center;
+  mask-position: left center;
+}
+
+.rating-input .half-right {
+  -webkit-mask-position: right center;
+  mask-position: right center;
+}
+
+/* Star colours, lowest to highest priority-by-specificity:
+   1. default (off)  2. selected  3. hover preview.
+   The first two use :where() (zero specificity, so source order decides) and the
+   hover rules below are deliberately stronger, so a preview overrides a selection. */
+:where(.rating-input label) {
+  background-color: var(--star-off);
+}
+
+/* Selected: the chosen label plus every label before it. */
+:where(.rating-input input:checked + label, .rating-input label:has(~ input:checked)) {
+  background-color: var(--star-on);
+}
+
+/* Hover preview: clear the row, then light up the hovered half and everything before it. */
+.rating-input:hover label {
+  background-color: var(--star-off);
+}
+
+.rating-input label:hover,
+.rating-input label:has(~ label:hover) {
+  background-color: var(--star-on);
+}
+
+.rating-input input:focus-visible + label {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .review-form {
+    grid-template-columns: 1fr;
+  }
+
+  .review-form-cover {
+    max-width: 160px;
+    margin: 0 auto;
+  }
+
+  .rating-input {
+    --star-size: 2rem;
+  }
+}

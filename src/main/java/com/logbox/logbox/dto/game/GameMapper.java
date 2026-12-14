@@ -1,6 +1,5 @@
 package com.logbox.logbox.dto.game;
 
-import com.logbox.logbox.dto.review.ReviewMapper;
 import com.logbox.logbox.entity.Game;
 import com.logbox.logbox.entity.GameScreenshot;
 import com.logbox.logbox.entity.Review;
@@ -22,6 +21,8 @@ public interface GameMapper {
     @Mapping(target = "reviewCount", expression = "java(game.getReviews().size())")
     @Mapping(target = "screenshotUrls", expression = "java(mapScreenshotUrls(game))")
     GameResponseDTO toResponseDTO(Game game);
+
+    GameSummaryDTO toSummaryDTO(Game game);
 
     default Double calculateAverage(Game game) {
         return game.getReviews().isEmpty() ? null :

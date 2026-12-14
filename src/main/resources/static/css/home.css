@@ -325,3 +325,24 @@ hr {
     grid-row: auto;
   }
 }
+
+.new-review {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: var(--radius-card);
+  transition: filter 0.15s ease;
+  margin-bottom: 0.9rem;
+}
+
+.new-review:hover {
+  filter: brightness(1.08);
+}
+
+.new-review:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}

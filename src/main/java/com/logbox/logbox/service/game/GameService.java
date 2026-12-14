@@ -2,6 +2,7 @@ package com.logbox.logbox.service.game;
 
 import com.logbox.logbox.dto.game.GameRequestDTO;
 import com.logbox.logbox.dto.game.GameResponseDTO;
+import com.logbox.logbox.dto.game.GameSummaryDTO;
 import com.logbox.logbox.entity.Game;
 
 import java.util.List;
@@ -18,4 +19,6 @@ public interface GameService {
     void deleteGame(Long id);
     List<GameResponseDTO> getPopularGames(int limit);
     List<GameResponseDTO> getRecommendedGames(int limit);
+    List<GameSummaryDTO> getAllGameSummaries();
+    List<GameSummaryDTO> searchGames(String query);
 }
