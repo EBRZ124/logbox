@@ -27,13 +27,20 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    @CreationTimestamp
-    private LocalDateTime createdAt;
-
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private UserRole role;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
+
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(length = 500)
+    private String bio;
+
+    @Column(name = "profile_picture_url")
+    private String profilePictureUrl;
 }

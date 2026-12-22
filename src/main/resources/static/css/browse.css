@@ -1,10 +1,4 @@
-/* ==========================================================================
-   LogBox — browse page
-   Uses the custom properties from home.css's :root block, plus its .game-card
-   styles for the search results row. Link home.css first.
-   ========================================================================== */
-
-/* ---- Search bar ---------------------------------------------------------- */
+/* ---- Search bar --------------- */
 
 .search-bar {
   display: flex;
@@ -60,17 +54,35 @@
   white-space: nowrap;
 }
 
-/* ---- Search results: a single scrolling row ------------------------------- */
+/* ---- Search results: a grid, 5 columns ---------------------- */
 
 .result-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--gap);
-  overflow-x: auto;
-  padding-bottom: 0.75rem; /* room for the scrollbar */
 }
 
 .result-row .game-card {
-  flex: 0 0 150px;
+  min-width: 0;
+}
+
+.result-row .cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-card);
+}
+
+.result-row .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 0;
 }
 
 .no-results {
@@ -80,7 +92,7 @@
   font-size: 0.9rem;
 }
 
-/* ---- Spotlight ------------------------------------------------------------ */
+/* ---- Spotlight ---------------------- */
 
 .spotlight {
   position: relative;
@@ -122,7 +134,7 @@
   color: var(--color-text-muted);
 }
 
-/* ---- Decade jump links ------------------------------------------------------ */
+/* ---- Decade jump links ----------------- */
 
 .decade-jump {
   display: flex;
@@ -150,7 +162,7 @@
   outline-offset: 2px;
 }
 
-/* ---- The wall: decade label on the left, dense cover grid on the right ------ */
+/* ---- The wall ------ */
 
 .decade {
   display: grid;
@@ -226,7 +238,6 @@
   opacity: 1;
 }
 
-/* Titles stay visible when there's no hover (touch screens) or no cover image to show. */
 .tile.no-cover .tile-label {
   opacity: 1;
 }
@@ -249,7 +260,7 @@
   }
 }
 
-/* ---- Responsive ----------------------------------------------------------- */
+/* ---- Responsive ------------------------------- */
 
 @media (max-width: 640px) {
   .decade {
@@ -265,7 +276,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .result-row .game-card {
-    flex-basis: 130px;
+  .result-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

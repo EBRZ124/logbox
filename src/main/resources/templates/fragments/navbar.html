@@ -15,6 +15,7 @@
         </th:block>
 
         <form th:if="${isLoggedIn}" th:action="@{/logout}" method="post">
+            <a th:if="${isLoggedIn}" th:href="@{/profile}" th:text="| ${currentUsername}|">Profile</a>
             <button type="submit">Log out</button>
         </form>
     </div>

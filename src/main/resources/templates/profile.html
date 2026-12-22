@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${profile.username()} + ' — LogBox'">Profile — LogBox</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="game-hero">
+    <div class="game-hero-banner profile-banner"></div>
+
+    <div class="game-hero-inner">
+        <img class="profile-avatar" th:if="${profile.profilePictureUrl() != null}"
+             th:src="${profile.profilePictureUrl()}" th:alt="${profile.username()}">
+        <div class="profile-avatar profile-avatar--initial" th:unless="${profile.profilePictureUrl() != null}"
+             aria-hidden="true"
+             th:text="${#strings.toUpperCase(#strings.substring(profile.username(), 0, 1))}">P</div>
+
+        <div class="game-info">
+            <h1 th:text="${profile.username()}">username</h1>
+            <p class="game-publisher" th:if="${profile.memberSince() != null}"
+               th:text="|Member since ${#temporals.format(profile.memberSince(), 'MMMM yyyy')}|"></p>
+            <p class="game-description" th:if="${profile.bio() != null}" th:text="${profile.bio()}"></p>
+
+            <p class="profile-stat">
+                <strong th:text="${profile.gamesReviewed()}">0</strong>
+                <span th:text="${profile.gamesReviewed() == 1 ? 'game reviewed' : 'games reviewed'}">games reviewed</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section>
+        <h3>Recently reviewed</h3>
+
+        <div class="profile-covers" th:unless="${profile.recentGames().isEmpty()}">
+            <a class="profile-cover" th:each="game : ${profile.recentGames()}"
+               th:href="@{/games/{id}(id=${game.id()})}" th:title="${game.title()}">
+                <img th:src="${game.coverArtUrl()}" th:alt="${game.title()}" onerror="this.remove()">
+            </a>
+        </div>
+
+        <p class="no-review" th:if="${profile.recentGames().isEmpty()}">No games reviewed yet.</p>
+    </section>
+
+    <section>
+        <h3>Recent reviews</h3>
+
+        <div class="review-card" th:each="review : ${profile.recentReviews()}">
+            <div>
+                <div class="review-header">
+                    <a class="review-game-link" th:href="@{/games/{id}(id=${review.gameId()})}"
+                       th:text="${review.gameTitle()}"></a>
+                    <span class="star-rating" th:style="'--rating-percent: ' + ${review.rating() * 10} + '%'">★★★★★</span>
+                </div>
+                <p class="review-date"
+                   th:text="|Finished ${#temporals.format(review.dateFinished(), 'd MMM yyyy')}|"></p>
+                <p th:text="${review.reviewText()}"></p>
+            </div>
+            <img th:src="${review.coverArtUrl()}" th:alt="${review.gameTitle()}">
+        </div>
+
+        <p class="no-review" th:if="${profile.recentReviews().isEmpty()}">No written reviews yet.</p>
+    </section>
+</main>
+
+</body>
+</html>

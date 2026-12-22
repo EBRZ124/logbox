@@ -1,0 +1,88 @@
+/* LogBox: profile page. Reuses the game page's hero (.game-hero, .game-info, ...) from home.css. */
+
+/* No banner image on a profile, so the arc is a flat colour. */
+.profile-banner {
+  background-color: var(--color-bg-alt);
+}
+
+.profile-avatar {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+/* Shown when the user has no picture: their first letter on a flat tile. */
+.profile-avatar--initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--color-bg);
+  background: var(--color-accent);
+}
+
+.profile-stat {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.profile-stat strong {
+  font-size: 1.1rem;
+  color: var(--color-accent);
+}
+
+/* Up to 4 covers, left-aligned, same size whether there are 1 or 4. */
+.profile-covers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  max-width: 640px;
+}
+
+.profile-cover {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-card);
+  transition: transform 0.2s ease;
+}
+
+.profile-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-cover:hover,
+.profile-cover:focus-visible {
+  transform: translateY(-3px);
+}
+
+.profile-cover:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.review-game-link {
+  font-weight: 700;
+}
+
+.review-game-link:hover {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-cover { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .profile-avatar { width: 140px; height: 140px; }
+  .profile-covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
