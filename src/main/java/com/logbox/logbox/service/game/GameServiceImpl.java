@@ -18,7 +18,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class GameServiceImpl implements GameService{
+public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
     private final GameMapper gameMapper;
 
@@ -33,14 +33,14 @@ public class GameServiceImpl implements GameService{
     @Override
     public GameResponseDTO getGameById(Long id) {
         Game game = gameRepository.findById(id)
-                .orElseThrow(()->new ResourceNotFoundException("Game not found with id: "+id));
+                .orElseThrow(() -> new ResourceNotFoundException("Game not found with id: " + id));
         return gameMapper.toResponseDTO(game);
     }
 
     @Override
     public GameResponseDTO findByGameTitle(String gameTitle) {
         Game game = gameRepository.findByTitle(gameTitle)
-                .orElseThrow(()->new ResourceNotFoundException("No such game found"));
+                .orElseThrow(() -> new ResourceNotFoundException("No such game found"));
         return gameMapper.toResponseDTO(game);
     }
 
@@ -60,7 +60,6 @@ public class GameServiceImpl implements GameService{
                 .toList();
     }
 
-
     @Override
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
@@ -72,7 +71,7 @@ public class GameServiceImpl implements GameService{
 
     @Override
     @Transactional
-    @PreAuthorize("hasRole('ADMIN', 'MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public GameResponseDTO updateGame(Long id, GameRequestDTO request) {
         Game game = gameRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Game not found with id: " + id));
@@ -80,6 +79,7 @@ public class GameServiceImpl implements GameService{
         game.setTitle(request.title());
         game.setReleaseYear(request.releaseYear());
         game.setPublisher(request.publisher());
+        game.setDescription(request.description());
         game.setCoverArtUrl(request.coverArtUrl());
         game.setBannerUrl(request.bannerUrl());
 
@@ -92,7 +92,7 @@ public class GameServiceImpl implements GameService{
     @PreAuthorize("hasRole('ADMIN')")
     public void deleteGame(Long id) {
         Game game = gameRepository.findById(id)
-                .orElseThrow(()->new ResourceNotFoundException("Game not found with id: "+id));
+                .orElseThrow(() -> new ResourceNotFoundException("Game not found with id: " + id));
         gameRepository.delete(game);
     }
 

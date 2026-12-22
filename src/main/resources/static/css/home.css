@@ -1,11 +1,3 @@
-/* ==========================================================================
-   LogBox — home & game pages
-   Palette is a placeholder (swap the variables below); layout/spacing is the
-   part that matches the mockups and is safe to keep as-is.
-   Navbar styles live in navbar.css — this file's :root block defines the
-   shared custom properties navbar.css depends on, so pages using the navbar
-   fragment must link both stylesheets.
-   ========================================================================== */
 
 :root {
   --color-bg: #2e2b4d;

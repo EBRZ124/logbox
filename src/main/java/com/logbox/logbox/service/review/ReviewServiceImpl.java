@@ -13,10 +13,12 @@ import com.logbox.logbox.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 @RequiredArgsConstructor
@@ -70,5 +72,16 @@ public class ReviewServiceImpl implements ReviewService {
                 .limit(limit)
                 .map(reviewMapper::toResponseDTO)
                 .toList();
+    }
+
+    @Override
+    @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
+    public Long deleteReview(Long reviewId) {
+        Review review = reviewRepository.findById(reviewId)
+                .orElseThrow(() -> new NoSuchElementException("Review " + reviewId + " not found"));
+        Long gameId = review.getGame().getId();
+        reviewRepository.delete(review);
+        return gameId;
     }
 }

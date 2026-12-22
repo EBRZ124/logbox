@@ -15,6 +15,9 @@ public interface GameRepository extends JpaRepository<Game, Long> {
     List<Game> findGamesByPublisher(String publisher);
     List<Game> findByTitleContainingIgnoreCaseOrPublisherContainingIgnoreCase(String title, String publisher, Sort sort);
 
+    boolean existsByTitleIgnoreCase(String title);
+    boolean existsByTitleIgnoreCaseAndIdNot(String title, Long id);
+
     @Query("SELECT g FROM Game g LEFT JOIN g.reviews r GROUP BY g.id ORDER BY COUNT(r) DESC")
     List<Game> findPopularGames(Pageable pageable);
 }

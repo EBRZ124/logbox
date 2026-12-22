@@ -7,6 +7,7 @@
     <div class="nav-links">
         <a th:href="@{/}">Home</a>
         <a th:href="@{/browse}">Browse</a>
+        <a th:if="${isAdmin}" th:href="@{/admin/games/new}">Add game</a>
 
         <th:block th:unless="${isLoggedIn}">
             <a th:href="@{/register}">Register</a>

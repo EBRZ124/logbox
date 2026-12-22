@@ -9,16 +9,21 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 public class GlobalModelAttributes {
 
     @ModelAttribute("isLoggedIn")
-    public boolean isLoggedIn(Authentication auth) {
-        return isAuthenticated(auth);
+    public boolean isLoggedIn(Authentication authentication) {
+        return authentication != null
+                && authentication.isAuthenticated()
+                && !(authentication instanceof AnonymousAuthenticationToken);
     }
 
     @ModelAttribute("currentUsername")
-    public String currentUsername(Authentication auth) {
-        return isAuthenticated(auth) ? auth.getName() : null;
+    public String currentUsername(Authentication authentication) {
+        return isLoggedIn(authentication) ? authentication.getName() : null;
     }
 
-    private boolean isAuthenticated(Authentication auth) {
-        return auth != null && auth.isAuthenticated() && !(auth instanceof AnonymousAuthenticationToken);
+    @ModelAttribute("isAdmin")
+    public boolean isAdmin(Authentication authentication) {
+        return isLoggedIn(authentication)
+                && authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
     }
 }

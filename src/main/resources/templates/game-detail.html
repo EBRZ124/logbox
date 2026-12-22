@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <title th:text="${game.title()} + ' — LogBox'">LogBox</title>
     <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 <body>
 
 <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<p class="flash" th:if="${flashMessage}" th:text="${flashMessage}"></p>
 
 <div class="game-hero">
     <div class="game-hero-banner" th:style="'--banner-url: url(' + ${game.bannerUrl()} + ')'"></div>
@@ -22,6 +25,10 @@
             </h1>
             <p class="game-publisher">Developed by <strong th:text="${game.publisher()}"></strong></p>
             <p class="game-description" th:text="${game.description()}"></p>
+
+            <p class="admin-bar" th:if="${isAdmin}">
+                <a class="btn edit-game" th:href="@{/admin/games/{id}/edit(id=${game.id()})}">Edit game</a>
+            </p>
 
             <div class="star-rating" th:style="'--rating-percent: ' + ${game.starPercentage()} + '%'">★★★★★</div>
         </div>
@@ -75,6 +82,12 @@
                    th:text="${review.reviewText()}"></p>
                 <p th:unless="${review.reviewText() != null and !review.reviewText().isBlank()}"
                    class="no-review-text">No written review.</p>
+
+                <form class="admin-delete" th:if="${isAdmin}" method="post"
+                      th:action="@{/admin/reviews/{id}/delete(id=${review.id()})}"
+                      onsubmit="return confirm('Delete this review permanently?')">
+                    <button type="submit">Delete review</button>
+                </form>
             </div>
         </div>
 
