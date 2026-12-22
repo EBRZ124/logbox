@@ -1,4 +1,4 @@
-/* LogBox: profile page. Reuses the game page's hero (.game-hero, .game-info, ...) from home.css. */
+/* LogBox: profile page + edit form. Reuses the game page's hero (.game-hero, .game-info, ...) from home.css. */
 
 /* No banner image on a profile, so the arc is a flat colour. */
 .profile-banner {
@@ -31,9 +31,9 @@
   color: var(--color-text-muted);
 }
 
-.profile-stat strong {
-  font-size: 1.1rem;
-  color: var(--color-accent);
+.profile-edit-btn {
+  display: inline-block;
+  margin-top: 0.9rem;
 }
 
 /* Up to 4 covers, left-aligned, same size whether there are 1 or 4. */
@@ -78,11 +78,161 @@
   color: var(--color-accent);
 }
 
+/* "Profile updated." message */
+.flash {
+  margin: 1rem auto 0;
+  max-width: 900px;
+  padding: 0.6rem 0.9rem;
+  background: rgba(232, 185, 90, 0.15);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  font-size: 0.9rem;
+}
+
+/* ---- Edit form ------------------------------------------------------------- */
+
+.profile-form {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+}
+
+.profile-form h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.profile-form .field-label {
+  display: block;
+  margin: 1.1rem 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.profile-form .optional {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.profile-form input[type="text"],
+.profile-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.profile-form textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.profile-form input:focus-visible,
+.profile-form textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.profile-form input[type="file"] {
+  display: block;
+  max-width: 100%;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.field-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.field-error {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: #ffb4b4;
+}
+
+.profile-form-picture {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.profile-avatar--small {
+  width: 96px;
+  height: 96px;
+  font-size: 2.5rem;
+}
+
+.remove-picture {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.remove-picture input {
+  accent-color: var(--color-accent);
+}
+
+.profile-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .profile-cover { transition: none; }
 }
 
 @media (max-width: 640px) {
   .profile-avatar { width: 140px; height: 140px; }
+  .profile-avatar--small { width: 80px; height: 80px; }
   .profile-covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-form { padding: 1rem; }
+  .profile-form-picture { flex-direction: column; }
+  .profile-form-actions { flex-direction: column-reverse; }
 }
+
+.review-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+}
+
+.review-actions form { margin: 0; }
+
+.review-actions a,
+.review-actions button {
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.review-actions a {
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  background: transparent;
+}
+
+.review-actions a:hover { border-color: var(--color-text-muted); }
+
+.review-actions button {
+  color: #ffb4b4;
+  background: transparent;
+  border: 1px solid rgba(255, 180, 180, 0.5);
+}
+
+.review-actions button:hover { background: rgba(255, 120, 120, 0.15); }

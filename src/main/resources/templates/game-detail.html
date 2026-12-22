@@ -58,6 +58,14 @@
                    th:text="${userReview.reviewText()}"></p>
                 <p th:unless="${userReview.reviewText() != null and !userReview.reviewText().isBlank()}"
                    class="no-review-text">No written review.</p>
+
+                <div class="review-actions">
+                    <a th:href="@{/reviews/{id}/edit(id=${userReview.id()})}">Edit</a>
+                    <form method="post" th:action="@{/reviews/{id}/delete(id=${userReview.id()})}"
+                          onsubmit="return confirm('Delete this review permanently?')">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
             </div>
             <img th:src="${game.coverArtUrl()}" th:alt="${game.title()}">
         </div>

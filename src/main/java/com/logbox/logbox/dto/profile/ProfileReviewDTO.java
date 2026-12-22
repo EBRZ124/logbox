@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 /** One written review on a profile, with enough about the game to link to it. */
 public record ProfileReviewDTO(
+        Long id,                 // needed for the owner's Edit / Delete buttons
         Long gameId,
         String gameTitle,
         String coverArtUrl,

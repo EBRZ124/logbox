@@ -11,6 +11,8 @@
 
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 
+<p class="flash" th:if="${flashMessage}" th:text="${flashMessage}"></p>
+
 <div class="game-hero">
     <div class="game-hero-banner profile-banner"></div>
 
@@ -27,10 +29,11 @@
                th:text="|Member since ${#temporals.format(profile.memberSince(), 'MMMM yyyy')}|"></p>
             <p class="game-description" th:if="${profile.bio() != null}" th:text="${profile.bio()}"></p>
 
-            <p class="profile-stat">
-                <strong th:text="${profile.gamesReviewed()}">0</strong>
-                <span th:text="${profile.gamesReviewed() == 1 ? 'game reviewed' : 'games reviewed'}">games reviewed</span>
-            </p>
+            <p class="profile-stat"
+               th:text="|${profile.gamesReviewed()} ${profile.gamesReviewed() == 1 ? 'game' : 'games'} reviewed|">0 games reviewed</p>
+
+            <a class="btn profile-edit-btn" th:if="${isLoggedIn and currentUsername == profile.username()}"
+               th:href="@{/profile/edit}">Edit profile</a>
         </div>
     </div>
 </div>
@@ -62,6 +65,15 @@
                 <p class="review-date"
                    th:text="|Finished ${#temporals.format(review.dateFinished(), 'd MMM yyyy')}|"></p>
                 <p th:text="${review.reviewText()}"></p>
+
+                <div class="review-actions" th:if="${isLoggedIn and currentUsername == profile.username()}">
+                    <a th:href="@{/reviews/{id}/edit(id=${review.id()}, from='profile')}">Edit</a>
+                    <form method="post" th:action="@{/reviews/{id}/delete(id=${review.id()})}"
+                          onsubmit="return confirm('Delete this review permanently?')">
+                        <input type="hidden" name="from" value="profile">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
             </div>
             <img th:src="${review.coverArtUrl()}" th:alt="${review.gameTitle()}">
         </div>

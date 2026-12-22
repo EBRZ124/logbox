@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit profile — LogBox</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main>
+    <form class="profile-form" th:action="@{/profile/edit}" method="post" enctype="multipart/form-data">
+        <h1>Edit profile</h1>
+
+        <label class="field-label" for="username">Username</label>
+        <input type="text" id="username" name="username" th:value="${form.username()}"
+               minlength="3" maxlength="20" autocomplete="username" required>
+        <p class="field-hint">3 to 20 characters: letters, numbers and underscores.</p>
+        <p class="field-error" th:if="${errors.containsKey('username')}" th:text="${errors['username']}"></p>
+
+        <label class="field-label" for="bio">Description <span class="optional">(optional)</span></label>
+        <textarea id="bio" name="bio" rows="5" maxlength="500"
+                  placeholder="Tell people what you like to play"
+                  th:text="${form.bio()}"></textarea>
+        <p class="field-error" th:if="${errors.containsKey('bio')}" th:text="${errors['bio']}"></p>
+
+        <span class="field-label">Profile picture</span>
+        <div class="profile-form-picture">
+            <img class="profile-avatar profile-avatar--small" th:if="${view.profilePictureUrl() != null}"
+                 th:src="${view.profilePictureUrl()}" alt="Current profile picture">
+            <div class="profile-avatar profile-avatar--small profile-avatar--initial"
+                 th:unless="${view.profilePictureUrl() != null}" aria-hidden="true"
+                 th:text="${#strings.toUpperCase(#strings.substring(view.username(), 0, 1))}">P</div>
+
+            <div>
+                <input type="file" id="picture" name="picture" accept="image/jpeg,image/png,image/webp"
+                       aria-label="Upload a new profile picture">
+                <p class="field-hint">JPEG, PNG or WebP, up to 8 MB. Square images look best.</p>
+                <label class="remove-picture" th:if="${view.profilePictureUrl() != null}">
+                    <input type="checkbox" name="removePicture" value="true"> Remove my current picture
+                </label>
+            </div>
+        </div>
+        <p class="field-error" th:if="${errors.containsKey('picture')}" th:text="${errors['picture']}"></p>
+
+        <div class="profile-form-actions">
+            <a class="btn btn--ghost" th:href="@{/users/{name}(name=${view.username()})}">Cancel</a>
+            <button type="submit" class="btn">Save changes</button>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>

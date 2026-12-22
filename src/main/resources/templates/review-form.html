@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="'Review ' + ${game.title()} + ' — LogBox'">Review — LogBox</title>
+    <title th:text="${editing == true ? 'Edit review of ' : 'Review '} + ${game.title()} + ' — LogBox'">Review — LogBox</title>
     <link rel="stylesheet" th:href="@{/css/home.css}">
     <link rel="stylesheet" th:href="@{/css/review-form.css}">
 </head>
@@ -12,8 +12,10 @@
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 
 <main>
-    <form class="review-form" th:action="@{/reviews}" method="post">
-        <input type="hidden" name="gameId" th:value="${game.id()}">
+    <form class="review-form" method="post"
+          th:action="${editing == true} ? @{/reviews/{id}(id=${reviewId})} : @{/reviews}">
+        <input type="hidden" name="gameId" th:value="${game.id()}" th:unless="${editing == true}">
+        <input type="hidden" name="from" value="profile" th:if="${from == 'profile'}">
 
         <img class="review-form-cover" th:src="${game.coverArtUrl()}" th:alt="${game.title()}">
 
@@ -52,8 +54,9 @@
                th:text="${errors['reviewText']}"></p>
 
             <div class="review-form-actions">
-                <a class="btn btn--ghost" th:href="@{/games/{id}(id=${game.id()})}">Cancel</a>
-                <button type="submit" class="btn">Save review</button>
+                <a class="btn btn--ghost"
+                   th:href="${from == 'profile'} ? @{/profile} : @{/games/{id}(id=${game.id()})}">Cancel</a>
+                <button type="submit" class="btn" th:text="${editing == true ? 'Save changes' : 'Save review'}">Save review</button>
             </div>
         </div>
     </form>

@@ -121,4 +121,8 @@ public class ImageStorageService {
         }
         return URL_PREFIX + imagesRoot.relativize(target).toString().replace('\\', '/');
     }
+
+    public String saveAvatar(String username, MultipartFile file) {
+        return store("avatars", Slugs.slugify(username), file, "Profile picture");
+    }
 }
