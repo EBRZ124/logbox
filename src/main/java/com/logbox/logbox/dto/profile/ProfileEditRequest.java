@@ -4,7 +4,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-/** The text fields of the edit-profile form. The picture arrives separately as a MultipartFile. */
 public record ProfileEditRequest(
         @NotBlank(message = "Username is required.")
         @Pattern(regexp = "^[A-Za-z0-9_]{3,20}$",

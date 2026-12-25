@@ -17,14 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-/**
- * Admin-only game management. The class-level @PreAuthorize is the real lock; the /admin/** rule in
- * SecurityConfig is a second one, so forgetting one of them doesn't expose anything.
- *
- * Order of work matters here: validate everything first, then write files, then touch the database.
- * If the database save fails, files written during this call are deleted again. Old images that get
- * replaced are only deleted after the database commit succeeded.
- */
 @Service
 @RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN')")

@@ -9,7 +9,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
-/** The fields of the review form when editing. The game never changes, so it isn't part of this. */
 public record ReviewEditRequest(
         @NotNull(message = "Pick the date you finished the game.")
         @PastOrPresent(message = "The date can't be in the future.")
