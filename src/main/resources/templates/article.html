@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${article.title()} + ' — GNews'">Article — GNews</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/news.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-buttons.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="news-main">
+    <article class="news-article">
+
+        <p class="news-flash" th:if="${flashMessage}" th:text="${flashMessage}"></p>
+
+        <div class="news-admin" th:if="${isAdmin}">
+            <a class="btn btn--small" th:href="@{/admin/news/{id}/edit(id=${article.id()})}">Edit article</a>
+            <form th:action="@{/admin/news/{id}/delete(id=${article.id()})}" method="post"
+                  onsubmit="return confirm('Delete this article? This cannot be undone.');">
+                <button type="submit" class="btn btn--small btn--danger">Delete</button>
+            </form>
+        </div>
+
+        <div class="news-article-hero">
+            <img th:src="${article.imageUrl()}" th:alt="${article.title()}" onerror="this.remove()">
+            <h1 class="news-article-title" th:text="${article.title()}">Article title</h1>
+        </div>
+
+        <p class="news-byline">
+            Article written by
+            <a th:href="@{/users/{username}(username=${article.authorName()})}"
+               th:text="${article.authorName()}">pubert</a>
+            <span class="news-byline-sep" aria-hidden="true">·</span>
+            <span class="news-byline-date" th:text="${article.publishedOn()}">25.12.2026</span>
+        </p>
+
+        <div class="news-body">
+            <p th:each="paragraph : ${article.paragraphs()}" th:text="${paragraph}"></p>
+        </div>
+
+        <p class="news-back"><a href="/news" th:href="@{/news}">← Back to GNews</a></p>
+    </article>
+</main>
+
+</body>
+</html>

@@ -3,6 +3,7 @@ package com.logbox.logbox.repository;
 import com.logbox.logbox.entity.Review;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -25,4 +26,7 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
             + "order by r.createdAt desc, r.id desc")
     List<Review> findRecentWrittenByUserId(@Param("userId") Long userId, Pageable pageable);
 
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("delete from Review r where r.game.id = :gameId")
+    void deleteAllByGameId(@Param("gameId") Long gameId);
 }

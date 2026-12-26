@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GNews — LogBox</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/news.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="news-main">
+
+    <p class="news-flash" th:if="${flashMessage}" th:text="${flashMessage}"></p>
+
+    <div class="news-heading">
+        <h1>GNews</h1>
+        <a class="btn btn--small" th:if="${isAdmin}" th:href="@{/admin/news/new}">Add new article</a>
+    </div>
+    <p class="news-intro">
+        GNews is the LogBox gaming newsletter: releases, industry stories and news from the world of video games,
+        written by the LogBox team.
+    </p>
+
+    <p class="news-empty" th:if="${articles.isEmpty()}">
+        <span th:if="${page == 0}">No articles have been published yet.</span>
+        <span th:if="${page > 0}">There are no articles on this page.
+            <a th:href="@{/news}">Back to the latest news</a></span>
+    </p>
+
+    <div class="news-grid" th:unless="${articles.isEmpty()}">
+        <a class="news-card" th:each="a, iter : ${articles}"
+           th:classappend="${iter.first} ? 'news-card--featured'"
+           th:href="@{/news/{id}(id=${a.id()})}">
+            <img th:src="${a.imageUrl()}" th:alt="${a.title()}" loading="lazy" onerror="this.remove()">
+            <span class="news-card-text">
+                <span class="news-card-meta" th:text="${a.authorName()} + ' · ' + ${a.publishedOn()}">pubert · 25.12.2026</span>
+                <span class="news-card-title" th:text="${a.title()}">Article title</span>
+            </span>
+        </a>
+    </div>
+
+    <nav class="news-pager" th:if="${totalPages > 1}" aria-label="Pages">
+        <a class="btn btn--ghost btn--small" th:if="${page > 0}"
+           th:href="@{/news(page=${page - 1})}">← Newer</a>
+        <span class="news-pager-info" th:text="'Page ' + ${page + 1} + ' of ' + ${totalPages}">Page 1 of 3</span>
+        <a class="btn btn--ghost btn--small" th:if="${page + 1 < totalPages}"
+           th:href="@{/news(page=${page + 1})}">Older →</a>
+    </nav>
+</main>
+
+</body>
+</html>

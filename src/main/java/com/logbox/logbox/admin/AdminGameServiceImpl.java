@@ -3,6 +3,7 @@ package com.logbox.logbox.admin;
 import com.logbox.logbox.entity.Game;
 import com.logbox.logbox.entity.GameScreenshot;
 import com.logbox.logbox.repository.GameRepository;
+import com.logbox.logbox.repository.ReviewRepository;
 import com.logbox.logbox.storage.ImageStorageService;
 import com.logbox.logbox.storage.InvalidImageException;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+/**
+ * Admin-only game management. The class-level @PreAuthorize is the real lock; the /admin/** rule in
+ * SecurityConfig is a second one, so forgetting one of them doesn't expose anything.
+ *
+ * Order of work matters here: validate everything first, then write files, then touch the database.
+ * If the database save fails, files written during this call are deleted again. Old images that get
+ * replaced are only deleted after the database commit succeeded.
+ */
 @Service
 @RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN')")
@@ -25,6 +34,7 @@ public class AdminGameServiceImpl implements AdminGameService {
     static final int MAX_SCREENSHOTS = 3;
 
     private final GameRepository gameRepository;
+    private final ReviewRepository reviewRepository;
     private final ImageStorageService imageStorage;
 
     @Override
@@ -139,6 +149,26 @@ public class AdminGameServiceImpl implements AdminGameService {
 
         afterCommit(() -> toDeleteAfterCommit.forEach(imageStorage::deleteQuietly),
                 () -> written.forEach(imageStorage::deleteQuietly));
+    }
+
+    @Override
+    @Transactional
+    public void deleteGame(Long gameId) {
+        // Reviews first (bulk delete), so nothing still points at the game when it goes.
+        // This runs before the game is loaded, because the bulk delete clears the persistence context.
+        reviewRepository.deleteAllByGameId(gameId);
+
+        Game game = find(gameId);
+        List<String> files = new ArrayList<>();
+        files.add(game.getCoverArtUrl());
+        files.add(game.getBannerUrl());
+        game.getScreenshots().forEach(s -> files.add(s.getImageUrl()));
+
+        gameRepository.delete(game);   // screenshots are removed with it (cascade)
+        gameRepository.flush();
+
+        // Files go only once the database delete is committed. deleteQuietly ignores null and built-in images.
+        afterCommit(() -> files.forEach(imageStorage::deleteQuietly), () -> { });
     }
 
     // ---- helpers ----

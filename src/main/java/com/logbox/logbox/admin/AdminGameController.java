@@ -89,6 +89,17 @@ public class AdminGameController {
         return "admin/game-form";
     }
 
+    @PostMapping("/{id}/delete")
+    public String delete(@PathVariable Long id, RedirectAttributes redirect) {
+        try {
+            adminGameService.deleteGame(id);
+            redirect.addFlashAttribute("flashMessage", "Game deleted.");
+        } catch (NoSuchElementException e) {
+            // already gone, nothing to do
+        }
+        return "redirect:/browse";
+    }
+
     private void fillForm(Model model, boolean editing, GameEditView game, GameFormRequest form, Map<String, String> errors) {
         model.addAttribute("editing", editing);
         model.addAttribute("game", game);

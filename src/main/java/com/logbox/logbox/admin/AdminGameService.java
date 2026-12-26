@@ -15,4 +15,7 @@ public interface AdminGameService {
 
     void updateGame(Long gameId, GameFormRequest form, MultipartFile cover, MultipartFile banner,
                     List<Long> removeScreenshotIds, List<MultipartFile> newScreenshots);
+
+    /** Deletes the game with its reviews, screenshots and uploaded image files. */
+    void deleteGame(Long gameId);
 }

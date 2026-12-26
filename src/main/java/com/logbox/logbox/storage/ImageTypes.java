@@ -1,15 +1,10 @@
 package com.logbox.logbox.storage;
 
-/**
- * Works out what kind of image a file really is from its first bytes, instead of trusting the file name
- * or the content type the browser sent (both can be faked).
- */
 public final class ImageTypes {
 
     private ImageTypes() {
     }
 
-    /** Returns "jpg", "png" or "webp", or null if the bytes are none of those. */
     public static String extensionFor(byte[] head) {
         if (head == null) {
             return null;

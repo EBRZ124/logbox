@@ -338,3 +338,8 @@ hr {
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
 }
+
+
+/* ---- username links ---- */
+.user-link { color: var(--color-accent); font-weight: 600; }
+.user-link:hover { text-decoration: underline; }

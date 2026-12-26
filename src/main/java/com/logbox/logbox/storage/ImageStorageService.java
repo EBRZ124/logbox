@@ -125,4 +125,8 @@ public class ImageStorageService {
     public String saveAvatar(String username, MultipartFile file) {
         return store("avatars", Slugs.slugify(username), file, "Profile picture");
     }
+
+    public String saveArticleImage(String title, MultipartFile file) {
+        return store("articles", Slugs.slugify(title), file, "Article image");
+    }
 }

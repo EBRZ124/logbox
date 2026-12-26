@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${editing ? 'Edit article' : 'New article'} + ' — GNews'">New article — GNews</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-buttons.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main>
+    <form class="admin-form"
+          th:action="${editing} ? @{/admin/news/{id}(id=${article.id()})} : @{/admin/news}"
+          method="post" enctype="multipart/form-data">
+
+        <h1 th:text="${editing ? 'Edit article' : 'New GNews article'}">New GNews article</h1>
+
+        <p class="field-error field-error--box" th:if="${errors.containsKey('general')}"
+           th:text="${errors['general']}"></p>
+
+        <label class="field-label" for="title">Title</label>
+        <input type="text" id="title" name="title" th:value="${form.title()}" maxlength="150" required>
+        <p class="field-error" th:if="${errors.containsKey('title')}" th:text="${errors['title']}"></p>
+
+        <label class="field-label" for="image">
+            Image <span class="optional" th:if="${editing}">(leave empty to keep the current one)</span>
+        </label>
+        <img class="admin-current admin-current--banner" th:if="${editing}"
+             th:src="${article.imageUrl()}" alt="Current image">
+        <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp"
+               th:required="${!editing}">
+        <p class="admin-hint">JPEG, PNG or WebP, up to 8 MB. It is shown wide, with the title on top of it, so a
+            landscape picture works best.</p>
+        <p class="field-error" th:if="${errors.containsKey('image')}" th:text="${errors['image']}"></p>
+
+        <label class="field-label" for="content">Article text</label>
+        <textarea id="content" name="content" rows="16" maxlength="15000" required
+                  th:text="${form.content()}"></textarea>
+        <p class="admin-hint">Every new line starts a new paragraph. You can paste the text straight from a document.</p>
+        <p class="field-error" th:if="${errors.containsKey('content')}" th:text="${errors['content']}"></p>
+
+        <div class="admin-actions">
+            <a class="btn btn--ghost"
+               th:href="${editing} ? @{/news/{id}(id=${article.id()})} : @{/news}">Cancel</a>
+            <button type="submit" class="btn btn--light" th:text="${editing ? 'Save changes' : 'Publish'}">Publish</button>
+        </div>
+    </form>
+
+    <section class="admin-danger" th:if="${editing}">
+        <h2>Delete this article</h2>
+        <p>Removes the article and its image. This cannot be undone.</p>
+        <form th:action="@{/admin/news/{id}/delete(id=${article.id()})}" method="post"
+              onsubmit="return confirm('Delete this article? This cannot be undone.');">
+            <button type="submit" class="btn btn--danger">Delete article</button>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

@@ -6,6 +6,7 @@
     <title th:text="${editing ? 'Edit ' + game.title() : 'Add a game'} + ' — LogBox'">Add a game — LogBox</title>
     <link rel="stylesheet" th:href="@{/css/home.css}">
     <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-buttons.css}">
 </head>
 <body>
 
@@ -89,9 +90,19 @@
         <div class="admin-actions">
             <a class="btn btn--ghost"
                th:href="${editing} ? @{/games/{id}(id=${game.id()})} : @{/browse}">Cancel</a>
-            <button type="submit" class="btn" th:text="${editing ? 'Save changes' : 'Add game'}">Save</button>
+            <button type="submit" class="btn btn--light" th:text="${editing ? 'Save changes' : 'Add game'}">Save</button>
         </div>
     </form>
+
+    <!-- Separate form (forms can't be nested). Edit page only. -->
+    <section class="admin-danger" th:if="${editing}">
+        <h2>Delete this game</h2>
+        <p>Removes the game together with all its reviews, screenshots and uploaded images. This cannot be undone.</p>
+        <form th:action="@{/admin/games/{id}/delete(id=${game.id()})}" method="post"
+              onsubmit="return confirm('Delete this game and all its reviews? This cannot be undone.');">
+            <button type="submit" class="btn btn--danger">Delete game</button>
+        </form>
+    </section>
 </main>
 
 </body>

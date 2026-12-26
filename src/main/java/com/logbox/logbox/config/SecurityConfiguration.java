@@ -24,8 +24,8 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(auth -> auth
                         // admin pages first, so no later rule can open them up
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/", "/browse", "/games/**", "/users/**", "/login", "/register", "/error",
-                                "/css/**", "/images/**", "/js/**").permitAll()
+                        .requestMatchers("/", "/browse", "/games/**", "/users/**", "/news/**",
+                                "/login", "/register", "/error", "/css/**", "/images/**", "/js/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/games/**").permitAll()
                         .anyRequest().authenticated()
                 )
